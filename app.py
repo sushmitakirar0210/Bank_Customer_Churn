@@ -1,4 +1,4 @@
-import joblib
+﻿import joblib
 import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.express as px
@@ -32,7 +32,7 @@ try:
     )
 except FileNotFoundError:
     st.error(
-        "Model artifacts not found. Run `py -3.13 -m src.train` in your terminal"
+        "Model artifacts not found. Run py -3.13 -m src.train in your terminal"
         " first."
     )
     st.stop()
@@ -59,9 +59,6 @@ tab1, tab2, tab3, tab4 = st.tabs((
     "🧠 Explainability & Benchmarks",
 ))
 
-# ==========================================
-# TAB 1: CUSTOMER CHURN RISK CALCULATOR
-# ==========================================
 with tab1:
     st.subheader("Individual Customer Risk Scoring & Local SHAP Explanation")
     col_input, col_result = st.columns((1, 1.4), gap="large")
@@ -144,9 +141,6 @@ with tab1:
         shap.plots.waterfall(shap_single, max_display=8, show=False)
         st.pyplot(fig_wf, clear_figure=True)
 
-# ==========================================
-# TAB 2: WHAT-IF SCENARIO SIMULATOR
-# ==========================================
 with tab2:
     st.subheader("Retention Action Simulator (Before vs. After Intervention)")
     st.markdown(
@@ -222,9 +216,6 @@ with tab2:
     )
     m3.metric("Updated Risk Tier", get_risk_tier(new_prob)[0])
 
-# ==========================================
-# TAB 3: PORTFOLIO PROBABILITY DISTRIBUTION
-# ==========================================
 with tab3:
     st.subheader("Portfolio Churn Probability Distribution & Threshold Tuning")
 
@@ -266,9 +257,6 @@ with tab3:
     )
     st.plotly_chart(fig_hist, width="stretch")
 
-# ==========================================
-# TAB 4: GLOBAL EXPLAINABILITY & BENCHMARKS
-# ==========================================
 with tab4:
     st.subheader("Model Performance Comparison & Global Feature Drivers")
 
